@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>Fuzzy SAW</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+    <!-- PAGE 1 -->
+
+    <div class="page" id="page1">
+
+        <h1>Fuzzy SAW Project</h1>
+
+        <label>Project Name</label>
+
+        <input type="text"
+               id="projectName">
+
+        <br><br>
+
+        <button onclick="nextPage(2)">
+            Next
+        </button>
+
+    </div>
+
+
+
+    <!-- PAGE 2 -->
+
+    <div class="page hidden" id="page2">
+
+        <div class="container">
+
+            <!-- ALTERNATIVES -->
+
+            <div class="box">
+
+                <h2>Alternatives</h2>
+
+                <label>Number of Alternatives</label>
+
+                <input type="number"
+                       id="altCount"
+                       min="1">
+
+                <button onclick="createAlternativeTable()">
+                    Create Table
+                </button>
+
+                <table id="altTable">
+
+                </table>
+
+            </div>
+
+
+
+            <!-- CRITERIA -->
+
+            <div class="box">
+
+                <h2>Criteria</h2>
+
+                <label>Number of Criteria</label>
+
+                <input type="number"
+                       id="criteriaCount"
+                       min="1">
+
+                <button onclick="createCriteriaTable()">
+                    Create Table
+                </button>
+
+                <table id="criteriaTable">
+
+                </table>
+
+            </div>
+
+        </div>
+
+        <br><br>
+
+        <button onclick="goToPage3()">
+            Next
+        </button>
+
+    </div>
+
+
+
+    <!-- PAGE 3 -->
+
+    <div class="page hidden" id="page3">
+
+        <h2>Select/Create Scale</h2>
+
+        <select id="scaleSelect"
+                onchange="loadScale()">
+
+            <option value="">
+                Select Scale
+            </option>
+
+            <option value="custom">
+                + Create Scale
+            </option>
+
+            <option value="five">
+                1 - Five Point Scale
+            </option>
+
+            <option value="six">
+                2 - Six Point Scale
+            </option>
+
+            <option value="seven">
+                3 - Seven Point Scale
+            </option>
+
+        </select>
+
+        <br><br>
+
+        <h2>Scale Table</h2>
+
+        <button onclick="addScaleRow()">
+            +
+        </button>
+
+        <button onclick="deleteScaleRow()">
+            x
+        </button>
+
+        <table id="scaleTable">
+
+        </table>
+
+        <br><br>
+
+        <button onclick="goToPage4()">
+            Next
+        </button>
+
+    </div>
+
+
+
+    <!-- PAGE 4 -->
+
+    <div class="page hidden" id="page4">
+
+        <h1>Expert Decision Matrix</h1>
+
+        <!-- NUMBER OF EXPERTS -->
+
+        <label>Number of Experts</label>
+
+        <input type="number"
+               id="expertCount"
+               min="1">
+
+        <button onclick="createExpertTables()">
+            Create Tables
+        </button>
+
+        <button onclick="addExpert()">
+            Add Expert
+        </button>
+
+        <button onclick="removeExpert()">
+            Remove Expert
+        </button>
+
+        <br><br>
+
+        <!-- EXPERT TABLES -->
+
+        <div id="expertTablesContainer">
+
+        </div>
+
+        <br><br>
+
+        <!-- ACTION BUTTONS -->
+
+        <button onclick="reviewExperts()">
+            Review Values
+        </button>
+
+        <button onclick="saveExperts()">
+            Save
+        </button>
+
+        <button onclick="goToPage5()">
+            Continue to Next Page
+        </button>
+
+    </div>
+
+
+
+    <!-- PAGE 5 -->
+
+    <div class="page hidden" id="page5">
+
+        <div class="reportBox">
+
+            <h1>
+                Project Info & Download
+            </h1>
+
+            <h3 id="finalProjectName">
+                Project name: Fuzzy SAW
+            </h3>
+
+            <p id="currentDate">
+                Date:
+            </p>
+
+            <button onclick="downloadWord()">
+                Download Word
+            </button>
+
+            <button onclick="downloadExcel()">
+                Download Excel
+            </button>
+
+            <button onclick="window.print()">
+                Print
+            </button>
+
+            <hr>
+
+            <h2>Result</h2>
+
+            <p>
+                Fuzzy SAW (Simple Additive Weighting) is a
+                multi-criteria decision-making method that
+                uses fuzzy logic to handle imprecise and
+                uncertain data.
+            </p>
+
+
+
+            <!-- STEP 1 -->
+
+            <h2>
+                Step 1: Create a decision matrix
+            </h2>
+
+            <p id="summaryText">
+
+            </p>
+
+            <h3>
+                Characteristics of Criteria
+            </h3>
+
+            <table id="finalCriteriaTable">
+
+            </table>
+
+
+
+            <!-- SCALE -->
+
+            <h3>
+                Fuzzy Scale
+            </h3>
+
+            <table id="finalScaleTable">
+
+            </table>
+
+
+
+            <!-- STEP 2 -->
+
+            <h2>
+                Step 2 - Aggregation of Expert Opinions
+            </h2>
+
+            <table id="decisionMatrixTable">
+
+            </table>
+
+
+
+            <!-- STEP 3 -->
+
+            <h2>
+                Step 3 - Normalized Fuzzy Matrix
+            </h2>
+
+            <table id="normalizedTable">
+
+            </table>
+
+
+
+            <!-- STEP 4 -->
+
+            <h2>
+                Step 4 - Weighted Normalized Matrix
+            </h2>
+
+            <table id="weightedTable">
+
+            </table>
+
+
+
+            <!-- STEP 5 -->
+
+            <h2>
+                Step 5 - Final Ranking
+            </h2>
+
+            <h3>
+                Final Fuzzy Score
+            </h3>
+
+            <table id="finalScoreTable">
+
+            </table>
+
+
+            <h3>
+                Defuzzified Value and Ranking
+            </h3>
+
+            <table id="rankingTable">
+
+            </table>
+
+
+
+            <!-- GRAPH -->
+
+            <h3>
+                The Si Value
+            </h3>
+
+            <canvas id="resultChart"
+                    width="700"
+                    height="350">
+            </canvas>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- CHART JS -->
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+
+</html>
